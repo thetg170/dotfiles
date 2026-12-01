@@ -258,7 +258,7 @@ thử script tạo link mà không chạm config đang dùng.
 `make link` tạo profile riêng cho máy tại `~/.codex/dotfiles.config.toml` từ
 bản mẫu `codex/dotfiles.config.toml`. Nếu profile còn là symlink, lệnh chuyển
 nó thành file riêng và giữ nguyên nội dung. Các lần chạy sau giữ profile hiện
-có, nên thay đổi effort trong Codex chỉ được lưu trên máy đang dùng.
+có. Effort và trạng thái trust của từng project được lưu theo máy.
 Hàm Zsh `codex` tự truyền
 `--profile dotfiles` khi chạy `codex`, `codex resume` hoặc `codex fork`.
 Nếu truyền `--profile`/`-p` riêng, hàm giữ lựa chọn của bạn.

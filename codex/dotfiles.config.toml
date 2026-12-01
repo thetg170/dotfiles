@@ -4,12 +4,3 @@ model = "gpt-6.2-sol"
 [tui.keymap.chat]
 increase_reasoning_effort = "alt-shift-up"
 decrease_reasoning_effort = "alt-shift-down"
-
-[projects."/Users/tranthe/Developer/Personal/de-learning-lab"]
-trust_level = "trusted"
-
-[projects."/Users/tranthe/Developer/Personal/ev-fleet-anomaly"]
-trust_level = "trusted"
-
-[projects."/Users/tranthe/Developer/Personal/learn-python"]
-trust_level = "trusted"

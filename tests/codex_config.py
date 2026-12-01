@@ -22,10 +22,15 @@ with tempfile.TemporaryDirectory(prefix="dotfiles-codex-") as scratch:
     assert profile.is_file() and not profile.is_symlink()
     assert profile.read_text() == shared_profile
     assert "model_reasoning_effort" not in shared_profile
+    assert "trust_level" not in shared_profile
 
     profile.unlink()
     old_profile = Path(scratch)/"previous-shared-profile.toml"
-    old_settings = 'model_reasoning_effort = "high"\n' + shared_profile
+    old_settings = (
+        'model_reasoning_effort = "high"\n'
+        + shared_profile
+        + '\n[projects."/example/project"]\ntrust_level = "trusted"\n'
+    )
     old_profile.write_text(old_settings)
     profile.symlink_to(old_profile)
     link("--dry-run")
@@ -58,4 +63,4 @@ with tempfile.TemporaryDirectory(prefix="dotfiles-codex-") as scratch:
                                "test", str(repo/"codex/shell.zsh"), *args],env=env,
                                capture_output=True,text=True,check=True)
         assert result.stdout.splitlines()==expected, (args,result.stdout)
-print("Codex profile passed: local copy, symlink migration, effort preservation, dry-run, shell routing")
+print("Codex profile passed: local copy, symlink migration, local effort and trust, dry-run, shell routing")
