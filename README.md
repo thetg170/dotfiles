@@ -237,7 +237,6 @@ khi chỉ đổi màu Neovim.
 | `.zprofile`, `.zshrc` | `~/.zprofile`, `~/.zshrc` |
 | `.bash_profile`, `.bashrc` | `~/.bash_profile`, `~/.bashrc` |
 | `.tmux.conf` | `~/.tmux.conf` |
-| `codex/dotfiles.config.toml` | `~/.codex/dotfiles.config.toml` |
 | `.vim/.vimrc` | `~/.vimrc` |
 | `nvim/` | `~/.config/nvim` |
 | `ghostty/config` | `~/.config/ghostty/config` |
@@ -256,7 +255,11 @@ thử script tạo link mà không chạm config đang dùng.
 ### Phím tắt Codex
 
 `Alt+Shift+↑` tăng reasoning effort; `Alt+Shift+↓` giảm effort.
-`make link` symlink profile `dotfiles`. Hàm Zsh `codex` tự truyền
+`make link` tạo profile riêng cho máy tại `~/.codex/dotfiles.config.toml` từ
+bản mẫu `codex/dotfiles.config.toml`. Nếu profile còn là symlink, lệnh chuyển
+nó thành file riêng và giữ nguyên nội dung. Các lần chạy sau giữ profile hiện
+có, nên thay đổi effort trong Codex chỉ được lưu trên máy đang dùng.
+Hàm Zsh `codex` tự truyền
 `--profile dotfiles` khi chạy `codex`, `codex resume` hoặc `codex fork`.
 Nếu truyền `--profile`/`-p` riêng, hàm giữ lựa chọn của bạn.
 `~/.codex/config.toml` vẫn giữ các thiết lập riêng của máy; không thêm khóa

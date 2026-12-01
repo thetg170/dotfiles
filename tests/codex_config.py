@@ -7,6 +7,9 @@ repo = Path(__file__).resolve().parents[1]
 with tempfile.TemporaryDirectory(prefix="dotfiles-codex-") as scratch:
     home = Path(scratch)/"home"
     config = home/".codex/config.toml"
+    profile = config.parent/"dotfiles.config.toml"
+    template = repo/"codex/dotfiles.config.toml"
+    shared_profile = template.read_text()
     env = dict(os.environ, DOTFILES_TARGET_HOME=str(home), DOTFILES_CONFIG_HOME=str(home/".config"))
     def link(*args):
         subprocess.run([str(repo/"scripts/link.sh"), *args], env=env, check=True, capture_output=True)
@@ -16,9 +19,28 @@ with tempfile.TemporaryDirectory(prefix="dotfiles-codex-") as scratch:
     private = 'model = "private-choice"\n[mcp_servers.local]\ncommand = "private-command"\n'
     config.write_text(private)
     link()
+    assert profile.is_file() and not profile.is_symlink()
+    assert profile.read_text() == shared_profile
+    assert "model_reasoning_effort" not in shared_profile
+
+    profile.unlink()
+    old_profile = Path(scratch)/"previous-shared-profile.toml"
+    old_settings = 'model_reasoning_effort = "high"\n' + shared_profile
+    old_profile.write_text(old_settings)
+    profile.symlink_to(old_profile)
+    link("--dry-run")
+    assert profile.is_symlink()
     link()
+    assert profile.is_file() and not profile.is_symlink()
+    assert profile.read_text() == old_settings
+
+    local_settings = old_settings.replace('"high"', '"low"', 1)
+    profile.write_text(local_settings)
+    link()
+    assert profile.read_text() == local_settings
+    assert old_profile.read_text() == old_settings
+    assert template.read_text() == shared_profile
     assert config.read_text() == private, "Must never rewrite private Codex config"
-    assert (config.parent/"dotfiles.config.toml").resolve() == repo/"codex/dotfiles.config.toml"
     bin_dir=Path(scratch)/"bin"
     bin_dir.mkdir()
     stub=bin_dir/"codex"
@@ -36,4 +58,4 @@ with tempfile.TemporaryDirectory(prefix="dotfiles-codex-") as scratch:
                                "test", str(repo/"codex/shell.zsh"), *args],env=env,
                                capture_output=True,text=True,check=True)
         assert result.stdout.splitlines()==expected, (args,result.stdout)
-print("Codex profile passed: symlink, dry-run, private config preservation, idempotence, shell routing, explicit profile")
+print("Codex profile passed: local copy, symlink migration, effort preservation, dry-run, shell routing")

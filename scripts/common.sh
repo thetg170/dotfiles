@@ -3,10 +3,11 @@
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 DOTFILES_TARGET_HOME="${DOTFILES_TARGET_HOME:-$HOME}"
 DOTFILES_CONFIG_HOME="${DOTFILES_CONFIG_HOME:-${XDG_CONFIG_HOME:-$DOTFILES_TARGET_HOME/.config}}"
+CODEX_PROFILE_TEMPLATE="$REPO_ROOT/codex/dotfiles.config.toml"
+CODEX_PROFILE_PATH="$DOTFILES_TARGET_HOME/.codex/dotfiles.config.toml"
 
 dotfiles_links() {
   local callback="$1"
-  "$callback" "$REPO_ROOT/codex/dotfiles.config.toml" "$DOTFILES_TARGET_HOME/.codex/dotfiles.config.toml"
   "$callback" "$REPO_ROOT/.zprofile" "$DOTFILES_TARGET_HOME/.zprofile"
   "$callback" "$REPO_ROOT/.zshrc" "$DOTFILES_TARGET_HOME/.zshrc"
   "$callback" "$REPO_ROOT/.bash_profile" "$DOTFILES_TARGET_HOME/.bash_profile"

@@ -54,6 +54,11 @@ check_link() {
   fi
 }
 dotfiles_links check_link
+if [[ -f "$CODEX_PROFILE_PATH" && ! -L "$CODEX_PROFILE_PATH" ]]; then
+  ok "$CODEX_PROFILE_PATH"
+else
+  fail "Missing local Codex profile: $CODEX_PROFILE_PATH (run make link)"
+fi
 
 for file in .zprofile .zshrc; do
   if /bin/zsh -n "$REPO_ROOT/$file"; then ok "$file syntax"; else fail "$file syntax"; fi
