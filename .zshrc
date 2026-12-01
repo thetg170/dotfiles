@@ -61,6 +61,22 @@ dev() {
 }
 source "$DOTFILES_DIR/codex/shell.zsh"
 
+# OpenFortiVPN LaunchDaemon
+if [[ -x /bin/launchctl ]]; then
+  alias vpn-on='sudo /bin/launchctl bootstrap system /Library/LaunchDaemons/homebrew.mxcl.openfortivpn.plist'
+  alias vpn-off='sudo /bin/launchctl bootout system/homebrew.mxcl.openfortivpn'
+  vpn-status() {
+    local service_info state
+    if ! service_info=$(/bin/launchctl print system/homebrew.mxcl.openfortivpn 2>/dev/null); then
+      print -r -- 'openfortivpn: not loaded'
+      return 1
+    fi
+    state=$(/usr/bin/awk -F ' = ' '/^[[:space:]]+state = / { print $2; exit }' <<< "$service_info")
+    print -r -- "openfortivpn: ${state:-unknown}"
+    [[ "$state" == running ]]
+  }
+fi
+
 # Git
 alias gst="git status"
 alias gco="git checkout"
