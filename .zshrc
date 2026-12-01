@@ -56,6 +56,40 @@ alias dot='cd -- "$DOTFILES_DIR"'
 alias vntt="cd ~/Developer/Vntt"
 alias pdev="cd ~/Developer/Personal"
 alias box="cd ~/Developer/Sandbox"
+
+tx() {
+  local session="${1:-}" directory create_error
+  case "$session" in
+    vntt) directory="$HOME/Developer/Vntt" ;;
+    pdev) directory="$HOME/Developer/Personal" ;;
+    box) directory="$HOME/Developer/Sandbox" ;;
+    dot) directory="$DOTFILES_DIR" ;;
+    work) directory="$HOME/work" ;;
+  esac
+  if (( $# != 1 )) || [[ -z "$directory" ]]; then
+    print -u2 'Usage: tx {vntt|pdev|box|dot|work}'
+    return 2
+  fi
+
+  if ! command tmux has-session -t "=$session" 2>/dev/null; then
+    if [[ ! -d "$directory" ]]; then
+      print -r -u2 -- "tx: workspace folder does not exist: $directory"
+      return 1
+    fi
+    if ! create_error=$(command tmux new-session -d -s "$session" -c "$directory" 2>&1) &&
+      ! command tmux has-session -t "=$session" 2>/dev/null; then
+      print -r -u2 -- "$create_error"
+      return 1
+    fi
+  fi
+
+  if [[ -n "${TMUX:-}" ]]; then
+    command tmux switch-client -t "=$session"
+  else
+    command tmux attach-session -t "=$session"
+  fi
+}
+
 dev() {
   "$DOTFILES_DIR/scripts/dev.sh" "$@"
 }

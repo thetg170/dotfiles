@@ -11,6 +11,8 @@ Mở tab Zsh mới sau khi đổi config, hoặc chạy `source ~/.zshrc`.
 | `pdev` | Vào `~/Developer/Personal` |
 | `vntt` | Vào `~/Developer/Vntt` |
 | `box` | Vào `~/Developer/Sandbox` |
+| `tx vntt` | Tạo, mở lại hoặc chuyển sang session tmux `vntt` |
+| `tx pdev`, `tx box`, `tx dot`, `tx work` | Mở các session tương ứng với thư mục cá nhân, Sandbox, dotfiles và `~/work` |
 | `z unitee` | Nhảy tới thư mục đã ghé có tên khớp |
 | `zi` | Chọn thư mục đã nhớ bằng fzf |
 | `dev` | Mở hoặc quay lại tmux workspace cho thư mục hiện tại |
@@ -77,6 +79,7 @@ Prefix là `Ctrl+Space`: nhấn rồi thả, sau đó bấm phím tiếp theo.
 | Phím/lệnh | Công dụng |
 |---|---|
 | Prefix rồi `h/j/k/l` | Chuyển pane trái/xuống/lên/phải |
+| Prefix rồi `Shift+S` | Đổi chỗ hai pane |
 | Prefix rồi `z` | Zoom hoặc thu nhỏ pane hiện tại |
 | Prefix rồi `H/J/K/L` | Resize pane, mỗi lần 5 ô |
 | Prefix rồi `\` / `-` | Chia trái-phải / trên-dưới |
